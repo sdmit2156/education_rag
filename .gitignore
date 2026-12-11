@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.venv/
+.venv-*/
+.DS_Store
+*.docx
+*.pptx
+*.pdf
+library-read-*/
+__pycache__/
+*.py[cod]
+data/*
+!data/.gitkeep

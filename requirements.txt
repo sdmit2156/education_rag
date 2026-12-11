@@ -1,0 +1,11 @@
+# Шаги 1–2
+httpx>=0.28,<0.29
+Pillow>=11.3,<13
+pydantic>=2.11,<3
+python-dotenv>=1.1,<2
+filelock>=3.20,<4
+
+# Шаги 3–7
+qdrant-client>=1.14,<2
+Jinja2>=3.1.6,<4
+aiogram>=3.20,<4

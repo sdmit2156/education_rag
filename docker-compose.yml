@@ -1,0 +1,12 @@
+services:
+  bot:
+    build: .
+    env_file: .env
+    environment:
+      DATA_DIR: /app/data
+    volumes:
+      - ce_ct_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  ce_ct_data:

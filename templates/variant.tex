@@ -1,0 +1,55 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=23mm]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\definecolor{heading}{HTML}{173E58}
+\definecolor{secondary}{HTML}{475569}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+% Переносить встроенную формулу целиком вместе с её операторами.
+\binoppenalty=10000
+\relpenalty=10000
+\setlist[enumerate]{label=\arabic*., leftmargin=*, itemsep=8pt}
+\pagestyle{plain}
+
+\begin{document}
+\textcolor{secondary}{\sffamily Математика}
+\par
+{\Large\sffamily\bfseries\textcolor{heading}{<< title >>}}\par
+\textcolor{secondary}{Всего заданий — << total >>}
+\par\medskip\hrule\medskip
+
+\begingroup
+\raggedright
+\begin{enumerate}
+<% for level, task in entries %>
+<% set task_index = loop.index0 %>
+\item \textcolor{secondary}{\small << level >>}\par
+\typeout{CECTFIELD << task_index >> condition_latex}
+<< task.condition_latex >>
+<% if task.choices_latex %>
+\begin{enumerate}[label=\arabic*), nosep, topsep=4pt]
+<% for choice in task.choices_latex %>
+\typeout{CECTFIELD << task_index >> choice<< loop.index0 >>}
+\item << choice >>
+<% endfor %>
+\end{enumerate}
+<% else %>
+\par\textcolor{secondary}{Ответ: }\rule{22mm}{0.3pt}
+<% endif %>
+<% endfor %>
+\end{enumerate}
+\endgroup
+
+\clearpage
+{\Large\sffamily\bfseries\textcolor{heading}{Ответы}}\par\medskip
+\begin{enumerate}
+<% for _, task in entries %>
+\item << task.answer >>
+<% endfor %>
+\end{enumerate}
+\end{document}
